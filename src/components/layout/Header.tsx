@@ -20,8 +20,16 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setStuck(true), 80);
-    return () => window.clearTimeout(timer);
+    const startCollage = () => setStuck(true);
+    const onIntroDone = () => startCollage();
+
+    window.addEventListener("site-intro-done", onIntroDone);
+    const fallback = window.setTimeout(startCollage, 3200);
+
+    return () => {
+      window.removeEventListener("site-intro-done", onIntroDone);
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   useEffect(() => {

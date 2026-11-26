@@ -1,8 +1,23 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import Sticker from "@/components/ui/Sticker";
 import { WHATSAPP_ORCAMENTO_URL, hasWhatsApp } from "@/lib/links";
 
 export default function Hero() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const unlock = () => setReady(true);
+    window.addEventListener("site-intro-done", unlock);
+    const fallback = window.setTimeout(unlock, 3200);
+    return () => {
+      window.removeEventListener("site-intro-done", unlock);
+      window.clearTimeout(fallback);
+    };
+  }, []);
+
   return (
     <section id="inicio" className="relative min-h-[100svh] overflow-hidden bg-ink pt-[76px] md:pt-[84px]">
       <div className="absolute inset-0">
@@ -21,30 +36,34 @@ export default function Hero() {
       </div>
 
       <div className="container-main relative flex min-h-[calc(100svh-5.25rem)] flex-col justify-end gap-10 pb-14 pt-16 md:justify-center md:pb-20">
-        <div className="max-w-3xl">
-          <div className="reveal mb-5 flex flex-wrap items-center gap-3">
-            <Sticker color="vinyl" rotate={-4} className="anim-peel">
+        <div
+          className={`max-w-3xl transition duration-700 ${
+            ready ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          }`}
+        >
+          <div className="mb-5 flex flex-wrap items-center gap-3">
+            <Sticker color="vinyl" rotate={-4} className={ready ? "anim-peel" : ""}>
               Fábrica do Adesivo CWB
             </Sticker>
-            <Sticker color="cyan" rotate={5} className="anim-peel">
+            <Sticker color="cyan" rotate={5} className={ready ? "anim-peel" : ""}>
               Curitiba
             </Sticker>
           </div>
 
-          <p className="reveal reveal-delay-1 mb-4 display text-[clamp(2.8rem,9vw,6.4rem)] text-white">
+          <p className="mb-4 display text-[clamp(2.8rem,9vw,6.4rem)] text-white">
             FÁBRICA DO
             <span className="block text-vinyl">ADESIVO</span>
           </p>
 
-          <h1 className="reveal reveal-delay-2 max-w-2xl text-xl font-extrabold uppercase leading-tight tracking-[0.02em] text-white md:text-3xl">
+          <h1 className="max-w-2xl text-xl font-extrabold uppercase leading-tight tracking-[0.02em] text-white md:text-3xl">
             Transformamos ideias em comunicação visual.
           </h1>
 
-          <p className="reveal reveal-delay-2 mt-5 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
             Adesivos de decoração, envelopamento de frotas, cenografia, banners e lonas para destacar sua marca.
           </p>
 
-          <div className="reveal reveal-delay-3 mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-3">
             <a href="#portfolio" className="btn btn-vinyl">
               Conheça nossos trabalhos
             </a>
@@ -59,8 +78,15 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="pointer-events-none absolute bottom-8 right-0 hidden w-[280px] lg:block xl:w-[320px]">
-          <div className="sticker sticker-peel anim-float overflow-hidden bg-white p-2.5" style={{ transform: "rotate(3deg)" }}>
+        <div
+          className={`pointer-events-none absolute bottom-8 right-0 hidden w-[280px] transition duration-700 lg:block xl:w-[320px] ${
+            ready ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+          }`}
+        >
+          <div
+            className="sticker sticker-peel overflow-hidden bg-white p-2.5"
+            style={{ transform: "rotate(3deg)" }}
+          >
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
                 src="/images/portfolio/01.jpg"
