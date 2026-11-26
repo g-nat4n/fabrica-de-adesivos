@@ -27,8 +27,8 @@ const impacts = [
 
 export default function Transformacao() {
   return (
-    <section className="section-pad relative overflow-hidden bg-paper">
-      <div className="pointer-events-none absolute -right-6 top-16 hidden md:block">
+    <section className="section-pad relative overflow-x-hidden bg-paper">
+      <div className="pointer-events-none absolute right-4 top-16 hidden md:block">
         <Sticker color="lime" rotate={8} float>
           Impacto visual
         </Sticker>

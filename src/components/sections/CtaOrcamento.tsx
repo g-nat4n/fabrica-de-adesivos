@@ -8,12 +8,12 @@ export default function CtaOrcamento() {
   return (
     <section className="relative overflow-hidden bg-vinyl py-20 md:py-28">
       <div className="pointer-events-none absolute inset-0 cmyk-stripes opacity-50" />
-      <div className="pointer-events-none absolute -left-4 top-10">
+      <div className="pointer-events-none absolute left-3 top-10 sm:left-4">
         <Sticker color="ink" rotate={-8} float>
           Orçamento
         </Sticker>
       </div>
-      <div className="pointer-events-none absolute -right-2 bottom-12">
+      <div className="pointer-events-none absolute bottom-12 right-3 sm:right-4">
         <Sticker color="magenta" rotate={10} float>
           WhatsApp
         </Sticker>

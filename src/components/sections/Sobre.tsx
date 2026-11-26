@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export default function Sobre() {
   return (
-    <section id="sobre" className="section-pad shop-grid">
+    <section id="sobre" className="section-pad shop-grid overflow-x-hidden">
       <div className="container-main grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <RevealOnScroll direction="left">
@@ -52,7 +52,7 @@ export default function Sobre() {
                 sizes="(max-width:1024px) 100vw, 45vw"
               />
             </div>
-            <div className="absolute -bottom-5 -left-4 hidden w-40 rotate-[-7deg] overflow-hidden border-[5px] border-vinyl shadow-sticker transition hover:rotate-[-3deg] sm:block">
+            <div className="absolute -bottom-5 left-0 hidden w-36 rotate-[-7deg] overflow-hidden border-[5px] border-vinyl shadow-sticker transition hover:rotate-[-3deg] sm:block md:-left-4 md:w-40">
               <div className="relative aspect-square">
                 <Image
                   src="/images/portfolio/04.jpg"

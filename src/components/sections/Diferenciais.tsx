@@ -8,7 +8,7 @@ const accents = ["bg-vinyl", "bg-cyan", "bg-magenta text-white", "bg-lime", "bg-
 
 export default function Diferenciais() {
   return (
-    <section className="relative overflow-hidden bg-paper py-16 md:py-20">
+    <section className="relative overflow-x-hidden bg-paper py-16 md:py-20">
       <div className="pointer-events-none absolute inset-x-0 top-0 flex h-3">
         <span className="flex-1 bg-cyan" />
         <span className="flex-1 bg-magenta" />

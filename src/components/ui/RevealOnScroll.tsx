@@ -37,17 +37,17 @@ export default function RevealOnScroll({
   }, []);
 
   const hidden = {
-    up: "translate-y-10 opacity-0",
-    left: "-translate-x-10 opacity-0",
-    right: "translate-x-10 opacity-0",
+    up: "translate-y-8 opacity-0",
+    left: "max-md:translate-y-8 md:-translate-x-6 opacity-0",
+    right: "max-md:translate-y-8 md:translate-x-6 opacity-0",
     scale: "scale-95 opacity-0",
-    peel: "-translate-y-8 -rotate-6 scale-95 opacity-0",
+    peel: "-translate-y-6 -rotate-3 scale-95 opacity-0",
   }[direction];
 
   const shown = {
     up: "translate-y-0 opacity-100",
-    left: "translate-x-0 opacity-100",
-    right: "translate-x-0 opacity-100",
+    left: "translate-x-0 translate-y-0 opacity-100",
+    right: "translate-x-0 translate-y-0 opacity-100",
     scale: "scale-100 opacity-100",
     peel: "translate-y-0 rotate-0 scale-100 opacity-100",
   }[direction];
@@ -55,7 +55,7 @@ export default function RevealOnScroll({
   return (
     <div
       ref={ref}
-      className={`transition duration-700 ease-out will-change-transform ${
+      className={`max-w-full transition duration-700 ease-out will-change-transform ${
         visible ? shown : hidden
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}

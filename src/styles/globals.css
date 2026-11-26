@@ -21,11 +21,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     @apply m-0 bg-paper text-ink antialiased;
     font-family: var(--font-sans);
+    overflow-x: clip;
+    max-width: 100%;
+    position: relative;
   }
 
   a {
@@ -40,7 +45,7 @@
 
 @layer components {
   .container-main {
-    @apply mx-auto w-[min(1200px,calc(100%-2rem))];
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-5;
   }
 
   .section-pad {

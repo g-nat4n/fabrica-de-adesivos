@@ -16,7 +16,7 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
-      <div className="pointer-events-none absolute -right-8 top-8 rotate-6 opacity-90">
+      <div className="pointer-events-none absolute right-3 top-8 rotate-6 opacity-90 sm:right-6">
         <Sticker color="vinyl" rotate={6}>
           Feito para colar
         </Sticker>

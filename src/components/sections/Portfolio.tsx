@@ -16,7 +16,7 @@ export default function Portfolio() {
   }, [category]);
 
   return (
-    <section id="portfolio" className="section-pad relative bg-ink text-white">
+    <section id="portfolio" className="section-pad relative overflow-x-hidden bg-ink text-white">
       <div className="pointer-events-none absolute inset-0 cmyk-stripes opacity-40" />
       <div className="container-main relative">
         <RevealOnScroll>

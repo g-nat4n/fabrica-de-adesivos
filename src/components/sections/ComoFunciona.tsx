@@ -37,7 +37,7 @@ export default function ComoFunciona() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="section-pad bg-white">
+    <section ref={sectionRef} className="section-pad overflow-x-hidden bg-white">
       <div className="container-main">
         <SectionTitle
           eyebrow="Como funciona"

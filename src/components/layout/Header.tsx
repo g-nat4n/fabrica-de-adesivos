@@ -42,9 +42,9 @@ export default function Header() {
   const solid = scrolled || open;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 w-full max-w-full overflow-x-clip">
       <div
-        className={`header-collage transition duration-500 ${
+        className={`header-collage w-full transition duration-500 ${
           stuck ? "header-collage-stuck" : ""
         } ${
           solid

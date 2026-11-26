@@ -9,7 +9,7 @@ const frames = ["border-vinyl", "border-cyan", "border-magenta", "border-lime", 
 
 export default function Servicos() {
   return (
-    <section id="servicos" className="section-pad shop-grid">
+    <section id="servicos" className="section-pad shop-grid overflow-x-hidden">
       <div className="container-main">
         <RevealOnScroll>
           <SectionTitle
