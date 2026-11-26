@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fábrica do Adesivo CWB">
+  <rect width="64" height="64" rx="10" fill="#121212"/>
+  <rect x="10" y="14" width="40" height="34" rx="3" fill="#FFD400"/>
+  <path d="M14 18h32v26H14z" fill="#121212"/>
+  <path d="M20 26h22v3.5H20zm0 8h14v3.5H20zm0 8h18v3.5H20z" fill="#FFD400"/>
+  <path d="M42 14l8 8V14H42z" fill="#E4007C"/>
+</svg>
